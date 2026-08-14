@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Photography | Capturing Your Moments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #1a1a1a;
+            color: #dcd9d9;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 80px 48px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 1280px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Heading Section */
+        .heading-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            filter: drop-shadow(0px 4px 1.5px rgba(0, 0, 0, 0.1)) drop-shadow(0px 10px 4px rgba(0, 0, 0, 0.04));
+        }
+
+        .main-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 60px;
+            font-weight: bold;
+            color: white;
+            line-height: 66px;
+            letter-spacing: -1.2px;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #dcd9d9;
+            line-height: 28.8px;
+            max-width: 672px;
+            margin-top: 24px;
+            filter: drop-shadow(0px 1px 0.5px rgba(0, 0, 0, 0.06)) drop-shadow(0px 1px 1px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Buttons Container */
+        .buttons-container {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 16px 0 40px 0;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            padding: 16px 32px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: #7a1024;
+            color: white;
+            box-shadow: 0px 10px 15px rgba(122, 16, 36, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #5f0c1a;
+            transform: translateY(-2px);
+            box-shadow: 0px 15px 20px rgba(122, 16, 36, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            background: rgba(26, 26, 26, 0.95);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Box */
+        .stats-box {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            max-width: 896px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #d4af37;
+            line-height: 41.6px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #dcd9d9;
+            font-weight: 500;
+            line-height: 14.4px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .form-section h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #dcd9d9;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            background: rgba(26, 26, 26, 0.5);
+            color: white;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(26, 26, 26, 0.7);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(220, 217, 217, 0.5);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: #7a1024;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            background: #5f0c1a;
+            transform: translateY(-2px);
+            box-shadow: 0px 10px 15px rgba(122, 16, 36, 0.2);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 24px;
+                min-height: auto;
+            }
+
+            .main-heading {
+                font-size: 36px;
+                line-height: 42px;
+                letter-spacing: -0.7px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                line-height: 24px;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .stats-box {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+                line-height: 28.8px;
+            }
+
+            .form-section {
+                padding: 30px 20px;
+                max-width: 100%;
+            }
+
+            .form-section h2 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 16px;
+            }
+
+            .main-heading {
+                font-size: 28px;
+                line-height: 32px;
+                letter-spacing: -0.5px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+            .stats-box {
+                grid-template-columns: 1fr;
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 12px;
+            }
+
+            .form-section {
+                padding: 20px 16px;
+            }
+
+            .form-section h2 {
+                font-size: 20px;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: dots 1.4s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% {
+                box-shadow: 61px 0 0 -6px, 46px 8px 0 -6px, 11px 36px 0 -6px;
+            }
+            40% {
+                box-shadow: 61px -8px 0 -6px, 46px 0 0 -6px, 11px 28px 0 -6px;
+            }
+            80%, 100% {
+                box-shadow: 61px -8px 0 -6px, 46px -8px 0 -6px, 11px 8px 0 -6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="https://www.figma.com/api/mcp/asset/d615bf18-aacc-4733-bd43-54ffe7cbac1c.png" alt="Wedding Venue" class="hero-bg">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <!-- Heading -->
+            <div class="heading-section">
+                <h1 class="main-heading">WE ARE WAITING TO CAPTURE YOUR MOMENTS</h1>
+                <p class="subtitle">Documenting timeless love stories and creating unforgettable memories since 2008 with unparalleled elegance and artistic vision.</p>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="buttons-container">
+                <button class="btn btn-primary" onclick="document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' })">Book Your Event</button>
+                <button class="btn btn-secondary">View Gallery</button>
+            </div>
+
+            <!-- Stats Box -->
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">18+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Awards Won</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Client Rating</div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="form-section">
+                <h2>Get In Touch</h2>
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <button type="submit" class="form-submit" id="submitBtn">Send Inquiry</button>
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyybFozNHCNa76NPtmynebTmNmgTvASwqCfpL91fqMsuvCvItVCfxFh-Auu0eTS8YeLbA/exec";
+
+        function submitForm(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+
+            // Validate
+            if (!name || !email || !phone) {
+                showError("All fields are required");
+                return;
+            }
+
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = "Sending<span class='loading'></span>";
+
+            // Create a temporary iframe for submission
+            const iframe = document.createElement('iframe');
+            iframe.name = 'submit-frame-' + Date.now();
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+
+            // Create a temporary form
+            const form = document.createElement('form');
+            form.method = 'GET';
+            form.action = SCRIPT_URL;
+            form.target = iframe.name;
+
+            // Add hidden input fields
+            const nameInput = document.createElement('input');
+            nameInput.type = 'hidden';
+            nameInput.name = 'name';
+            nameInput.value = name;
+            form.appendChild(nameInput);
+
+            const emailInput = document.createElement('input');
+            emailInput.type = 'hidden';
+            emailInput.name = 'email';
+            emailInput.value = email;
+            form.appendChild(emailInput);
+
+            const phoneInput = document.createElement('input');
+            phoneInput.type = 'hidden';
+            phoneInput.name = 'phone';
+            phoneInput.value = phone;
+            form.appendChild(phoneInput);
+
+            document.body.appendChild(form);
+
+            // Submit and cleanup
+            form.submit();
+
+            // Show success message after a brief delay
+            setTimeout(() => {
+                showSuccess("Thank you! We'll contact you soon.");
+                document.getElementById("contactForm").reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "Send Inquiry";
+                
+                // Cleanup
+                document.body.removeChild(form);
+                document.body.removeChild(iframe);
+            }, 1000);
+        }
+
+        function showSuccess(message) {
+            const msgEl = document.getElementById("formMessage");
+            msgEl.textContent = message;
+            msgEl.className = "form-message success";
+            setTimeout(() => {
+                msgEl.className = "form-message";
+            }, 5000);
+        }
+
+        function showError(message) {
+            const msgEl = document.getElementById("formMessage");
+            msgEl.textContent = message;
+            msgEl.className = "form-message error";
+        }
+    </script>
+</body>
+</html>
